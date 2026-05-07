@@ -1,0 +1,37 @@
+---
+import { experience, highlights } from "../data/portfolio";
+---
+
+<section class="section" id="impact">
+  <h2 class="section-title title-with-icon">
+    <svg class="icon-md" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
+    </svg>
+    Impact
+  </h2>
+  <p class="muted" style="margin-top: 0;">
+    Quantified business and model outcomes delivered across multilingual NLP, multimodal trust & safety AI,
+    and internet-scale retrieval systems.
+  </p>
+  <h3 style="margin: 0.15rem 0 0.5rem;">Key Results</h3>
+  <div class="grid columns-2" style="margin-bottom: 0.8rem;">
+    {highlights.map((item) => (
+      <article class="stat-card">
+        <div class="stat-value">{item.value}</div>
+        <div class="muted">{item.label}</div>
+      </article>
+    ))}
+  </div>
+  <h3 style="margin: 0.8rem 0 0.2rem;">Selected Experience Highlights</h3>
+  {experience.map((item) => (
+    <article class="timeline-item">
+      <h3>{item.role}</h3>
+      <p class="muted" style="margin: 0;">{item.company} · {item.duration}</p>
+      <ul>
+        {item.bullets.map((bullet) => (
+          <li>{bullet}</li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</section>

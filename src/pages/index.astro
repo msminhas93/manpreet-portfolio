@@ -1,17 +1,18 @@
 ---
-
+import Hero from "../components/Hero.astro";
+import ImpactSection from "../components/ImpactSection.astro";
+import ProjectScanner from "../components/ProjectScanner";
+import WritingSection from "../components/WritingSection.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Manpreet Singh Minhas | Neon AI Portfolio">
+  <section id="about">
+    <Hero />
+  </section>
+  <ImpactSection />
+  <section id="projects">
+    <ProjectScanner client:visible />
+  </section>
+  <WritingSection />
+</BaseLayout>

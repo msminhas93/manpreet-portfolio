@@ -1,0 +1,46 @@
+---
+import { publications, technicalWriting } from "../data/portfolio";
+---
+
+<section class="section" id="writing">
+  <h2 class="section-title title-with-icon">
+    <svg class="icon-md" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 2a9 9 0 0 0-9 9v2a3 3 0 0 0 3 3h1v-5H4v-.2a8 8 0 1 1 16 0V11h-3v5h1a3 3 0 0 0 3-3v-2a9 9 0 0 0-9-9Zm-3 10h6v8H9v-8Z"/>
+    </svg>
+    Technical Writing & Publications
+  </h2>
+  <div class="grid columns-2">
+    <div>
+      <h3 class="title-with-icon" style="margin-top: 0;">
+        <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M4 20h4l10-10-4-4L4 16v4Zm14.7-11.3 1.6-1.6a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-1.6 1.6 3.4 3.4Z"/>
+        </svg>
+        Selected Towards Data Science Articles
+      </h3>
+      <div class="grid">
+        {technicalWriting.map((post) => (
+          <article class="stat-card">
+            <a href={post.link} target="_blank" rel="noreferrer">{post.title}</a>
+            <p class="muted" style="margin: 0.35rem 0 0;">{post.date}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h3 class="title-with-icon" style="margin-top: 0;">
+        <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3 5.5A2.5 2.5 0 0 1 5.5 3H21v16H6a3 3 0 0 0-3 3V5.5ZM6 20a1 1 0 0 1 1-1h12V5H7a1 1 0 0 0-1 1v14Z"/>
+        </svg>
+        Research Publications
+      </h3>
+      <div class="grid">
+        {publications.map((paper) => (
+          <article class="stat-card">
+            <a href={paper.link} target="_blank" rel="noreferrer">{paper.title}</a>
+            <p class="muted" style="margin: 0.35rem 0 0;">{paper.venue}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

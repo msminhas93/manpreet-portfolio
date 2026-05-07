@@ -1,0 +1,15 @@
+---
+import { publications } from "../data/portfolio";
+---
+
+<section class="section">
+  <h2 class="section-title">Publications</h2>
+  <div class="grid">
+    {publications.map((paper) => (
+      <article class="stat-card">
+        <span class="confidence">Peer Reviewed</span>
+        <p style="margin-bottom: 0;">{paper}</p>
+      </article>
+    ))}
+  </div>
+</section>
